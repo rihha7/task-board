@@ -78,7 +78,7 @@ defmodule TaskBoardWeb.TaskLive.Form do
   end
 
   defp save_task(socket, :new, task_params) do
-    case Groups.create_task(task_params) do
+    case Groups.create_task(task_params["group_id"], task_params) do
       {:ok, task} ->
         {:noreply,
          socket

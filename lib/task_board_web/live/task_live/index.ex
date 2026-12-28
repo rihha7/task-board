@@ -43,11 +43,11 @@ defmodule TaskBoardWeb.TaskLive.Index do
   end
 
   @impl true
-  def mount(_params, _session, socket) do
+  def mount(params, _session, socket) do
     {:ok,
      socket
      |> assign(:page_title, "Listing Tasks")
-     |> stream(:tasks, list_tasks())}
+     |> stream(:tasks, list_tasks(params["group_id"]))}
   end
 
   @impl true
@@ -58,7 +58,5 @@ defmodule TaskBoardWeb.TaskLive.Index do
     {:noreply, stream_delete(socket, :tasks, task)}
   end
 
-  defp list_tasks() do
-    Groups.list_tasks()
-  end
+  defp list_tasks(group_id), do: Groups.list_tasks(group_id)
 end

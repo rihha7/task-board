@@ -10,6 +10,8 @@ defmodule TaskBoard.Application do
     children = [
       TaskBoardWeb.Telemetry,
       TaskBoard.Repo,
+      TaskBoard.Workers.PidStore,
+      {Task.Supervisor, name: TaskBoard.TaskSupervisor},
       {DNSCluster, query: Application.get_env(:task_board, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: TaskBoard.PubSub},
       # Start a worker by calling: TaskBoard.Worker.start_link(arg)
