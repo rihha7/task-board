@@ -1,4 +1,4 @@
-defmodule TaskBoardWeb.Router do
+defmodule TaskBoardWeb.Router do 
   use TaskBoardWeb, :router
 
   pipeline :browser do
@@ -17,7 +17,11 @@ defmodule TaskBoardWeb.Router do
   scope "/", TaskBoardWeb do
     pipe_through :browser
 
-    get "/", PageController, :home
+    # get "/", PageController, :home
+
+    live "/", PageLive
+    # live "/:slug", BoardLive
+    live "/board", BoardLive
 
     live "/groups", GroupLive.Index, :index
     live "/groups/new", GroupLive.Form, :new

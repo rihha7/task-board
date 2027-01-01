@@ -87,6 +87,9 @@ defmodule TaskBoardWeb do
       # Core UI components
       import TaskBoardWeb.CoreComponents
 
+      # Icon Components
+      import TaskBoardWeb.IconComponents
+
       # Common modules used in templates
       alias Phoenix.LiveView.JS
       alias TaskBoardWeb.Layouts
